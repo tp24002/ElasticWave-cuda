@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  cuda-gpu0:
+    build: .
+    tty: true
+    stdin_open: true
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=0
+
+  cuda-gpu1:
+    build: .
+    tty: true
+    stdin_open: true
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=1

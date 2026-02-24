@@ -1,0 +1,37 @@
+domain:
+  region:
+    x: 199
+    y: 199
+  air_st: # 要配列調整
+    x: 1
+    y: 1
+  air_size:
+    x: 0
+    y: 0
+  con_st: # 要配列調整l
+    x: 1
+    y: 1
+  con_size:
+    x: 199
+    y: 199
+cell_size: 0.1
+# cell_magnification: 20.0
+cell_magnification: 100.0
+time_steps: 32768
+C: 0.5
+pml_thickness: 30
+ratio: 0
+sensors: # 要配列調整
+  - [50, 100]
+ip: # 入力
+  point: # 要配列調整
+    x: 100
+    y: 100
+  mode: 101 # sin:100, cos:101, ricker:102
+  freq: 30
+  kind: 1000 # T:1000, V:1001
+  amplitude: 1e3
+dt_magnification: 0.95 # 時間ステップの拡大率
+tmax_magnification: 20 # 何波長分計算するか
+Viscous: "true"
+cell_mode: true

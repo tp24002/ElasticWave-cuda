@@ -1,0 +1,12 @@
+
+*.csv
+test/
+*.nsys-rep
+*.sqlite
+fdtd
+object/
+data/
+progress.txt
+.env
+.vscode/
+./logs

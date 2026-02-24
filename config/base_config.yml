@@ -1,0 +1,67 @@
+# 領域設定（3D）
+domain:
+  region:
+    x: 64
+    y: 64
+    z: 64
+  air_st:
+    x: 1
+    y: 1
+    z: 1
+  air_size:
+    x: 0
+    y: 0
+    z: 0
+  con_st:
+    x: 1
+    y: 1
+    z: 1
+  con_size:
+    x: 64
+    y: 64
+    z: 64
+# グリッド・時間設定
+cell_size: 0.1
+cell_magnification: 10.0
+time_steps: 1
+
+# クーラン数
+C: 0.5
+
+pml_thickness: 20
+ratio: 0
+
+# センサー (1-based)
+sensors:
+  - [32, 32, 32]
+  - [22, 32, 32]
+  - [32, 22, 32]
+  - [32, 32, 22]
+
+# 入力情報
+ip:
+  point:
+    x: 32
+    y: 32
+    z: 32
+    # x: 48
+    # y: 48
+    # z: 48
+  mode: 101 # sin:100, cos:101, ricker:102
+  freq: 30
+  kind: 1000 # T:1000, V:1001
+  amplitude: 1e2
+
+# 時間スケーリング
+dt_magnification: 0.95
+tmax_magnification: 3
+
+# 粘性
+Viscous: true
+# セルサイズ計算モード
+cell_mode: true
+
+# 出力データ (velocity, stress, acceleration)
+output:
+  kinds:
+    - stress

@@ -1,0 +1,38 @@
+# 変更部分だけ記述
+# 変更可能変数一覧(座標指定は1ベース)
+# 領域情報
+# domain.{region.{x,y}, air_st.{x,y}, air_size.{x,y}, con_st.{x,y}, con_size.{x,y}}
+# cell_size, time_step, C, pml_thickness, ratio, sensors(2次元配列)
+# 入力情報(mode->{sin:100, cos:101, ricker:102}, kind->{T:1000, V:1001})
+# ip.{point.{x,y}, mode, freq, kind, amplitude}
+# 時間ステップの拡大率:dt_magnification
+# 計算ステップ数(波長ベース):tmax.magnification
+# 粘性の有無:Viscous(bool)
+
+# [10, 12, 15, 20, 50, 100]
+# kimlab 18 -> [1.0, 0.5]
+# kimlab 22 -> [0.3, 0.2, 0.1]
+# kimlab 90 -> [0.05, 0.01]
+kimlab-18_gpu0:
+  cell_mode: true
+  cell_magnification: 10.0
+  # cell_magnification: 12.0
+  # cell_magnification: 15.0
+  # cell_magnification: 20.0
+  # cell_magnification: 30.0
+  # cell_magnification: 50.0
+
+kimlab-22_gpu0:
+  cell_mode: true
+  cell_magnification: 12.0
+
+kimlab-90_gpu0:
+  cell_mode: true
+  # cell_magnification: 15.0
+  cell_magnification: 50.0
+
+kimlab-90_gpu1:
+  cell_mode: true
+  # cell_magnification: 20.0
+  cell_magnification: 100.0
+

@@ -1,0 +1,49 @@
+kimlab-18:
+  services:
+    cuda-gpu0:
+      container_name: kimlab-18_gpu0
+      hostname: kimlab-18_gpu0
+      volumes:
+        - /c/Users/tp24002/docker_SRC/ElasticWave-cuda:/home/user/gpu0
+        - /c/Users/tp24002/docker_SRC/data:/home/user/data
+      environment:
+        - NVIDIA_VISIBLE_DEVICES=all
+      
+        
+    cuda-gpu1:
+      deploy:
+        replicas: 0  # 起動しない
+
+kimlab-22:
+  services:
+    cuda-gpu0:
+      container_name: kimlab-22_gpu0
+      hostname: kimlab-22_gpu0
+      volumes:
+        - /home/tp24002/ElasticWave-cuda:/home/user/gpu0
+        - /home/tp24002/data:/home/user/data
+      environment:
+        - NVIDIA_VISIBLE_DEVICES=all
+
+    cuda-gpu1:
+      deploy:
+        replicas: 0  # 起動しない
+
+kimlab-90:
+  services:
+    cuda-gpu0:
+      container_name: kimlab-90_gpu0
+      hostname: kimlab-90_gpu0
+      volumes:
+        - /home/tp24002/ElasticWave-cuda:/home/user/gpu0
+        - /home/tp24002/data0:/home/user/data
+      cpuset: "0,1,2,6,7,8"  # NUMA node 0 に対応するCPU
+
+    cuda-gpu1:
+      container_name: kimlab-90_gpu1
+      hostname: kimlab-90_gpu1
+      volumes:
+        - /home/tp24002/ElasticWave-cuda:/home/user/gpu1
+        - /home/tp24002/data1:/home/user/data
+      cpuset: "3,4,5,9,10,11"  # NUMA node 1 に対応するCPU
+
